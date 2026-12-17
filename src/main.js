@@ -5,7 +5,7 @@ import { registerSW } from 'virtual:pwa-register';
 
 const $ = (s, p=document) => p.querySelector(s);
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let catalogue, currentView = 'library', currentAxis = 'all', query = '', installation, readerCleanup;
+let catalogue, currentView = 'library', currentAxis = 'all', query = '', installation, readerCleanup, activeReaderId = null;
 const app = $('#app');
 document.documentElement.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
 export function toast(message) { $('#toast').textContent = message; $('#toast').classList.add('visible'); clearTimeout(toast.timer); toast.timer = setTimeout(()=>$('#toast').classList.remove('visible'),4000); }
@@ -48,7 +48,7 @@ function connection(){const e=$('#connection');if(e)e.innerHTML=`<span class="si
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('beforeinstallprompt', e=>{e.preventDefault();installation=e;});
 window.addEventListener('appinstalled',()=>toast('LN-IA est installé sur cet appareil.'));
-function navigate(view){location.hash='';currentView=view;readerCleanup?.();readerCleanup=null;document.body.classList.remove('focus-mode');render();window.scrollTo(0,0);}
+function navigate(view){location.hash='';currentView=view;activeReaderId=null;readerCleanup?.();readerCleanup=null;document.body.classList.remove('focus-mode');render();window.scrollTo(0,0);}
 function render(){
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===currentView));
  $('#breadcrumb').textContent={library:'Bibliothèque',axes:'Les axes du livre',bookmarks:'Mes signets',notebook:'Mon carnet'}[currentView] || 'Lecture';
@@ -103,12 +103,12 @@ function renderNotebook(){
 }
 async function openReader(id){
  const item=catalogue.items.find(i=>i.id===id);if(!item){toast('Ce chapitre est introuvable.');return;}
- readerCleanup?.();readerCleanup=null;currentView='reader';$('#breadcrumb').textContent='Lecture';
+ readerCleanup?.();readerCleanup=null;currentView='reader';activeReaderId=id;$('#breadcrumb').textContent='Lecture';
  location.hash=`lire/${id}`;
  $('#main').innerHTML='<div class="loading" role="status">Ouverture du chapitre…</div>';
- try{const {mountReader}=await import('./reader.js');readerCleanup=await mountReader({item,catalogue,main:$('#main'),onClose:()=>navigate('library'),onRead:openReader,toast});}catch(error){$('#main').innerHTML='<div class="empty-state"><h1>Le chapitre n’a pas pu être chargé.</h1><p>Reconnectez-vous pour préparer la lecture hors connexion.</p><button class="button outline" id="retry">Réessayer</button></div>';$('#retry').onclick=()=>openReader(id);console.error(error);}
+ try{const {mountReader}=await import('./reader.js');if(activeReaderId!==id)return;readerCleanup=await mountReader({item,catalogue,main:$('#main'),isCurrent:()=>activeReaderId===id,onClose:()=>navigate('library'),onRead:openReader,toast});}catch(error){if(activeReaderId!==id)return;$('#main').innerHTML='<div class="empty-state"><h1>Le chapitre n’a pas pu être chargé.</h1><p>Reconnectez-vous pour préparer la lecture hors connexion.</p><button class="button outline" id="retry">Réessayer</button></div>';$('#retry').onclick=()=>openReader(id);console.error(error);}
 }
-window.addEventListener('hashchange',()=>{const id=location.hash.match(/^#lire\/(.+)$/)?.[1];if(id&&currentView!=='reader')openReader(id);else if(!id&&currentView==='reader')navigate('library');});
+window.addEventListener('hashchange',()=>{const id=location.hash.match(/^#lire\/(.+)$/)?.[1];if(id&&id!==activeReaderId)openReader(id);else if(!id&&currentView==='reader')navigate('library');});
 try{
  const r=await fetch('./catalogue.json');if(!r.ok)throw Error('Catalogue indisponible');catalogue=await r.json();shell();
  const id=location.hash.match(/^#lire\/(.+)$/)?.[1];if(id)openReader(id);else render();
