@@ -54,6 +54,10 @@ La disponibilité de l’installation dépend du navigateur. Le bouton fournit l
 
 ## Publication autonome
 
+Dépôt GitHub fourni par le propriétaire : [elhisse-CLPrepas/atelier-guide-git-github-ln-ia](https://github.com/elhisse-CLPrepas/atelier-guide-git-github-ln-ia). Adresse Git : `https://github.com/elhisse-CLPrepas/atelier-guide-git-github-ln-ia.git`.
+
+Le distant `origin` de ce dossier est destiné à ce dépôt GitHub. Le dépôt de sauvegarde géré par Sites reste indépendant et est utilisé directement par les outils de publication Sites. Un push vers GitHub n’active pas automatiquement GitHub Pages ; les réglages ou le workflow correspondants doivent être configurés et vérifiés séparément.
+
 L’identité du nouveau site est conservée dans `.openai/hosting.json`. Son répertoire statique est `dist`. La publication via Sites conserve les sources et le commit correspondant à l’archive. Ne configurez jamais l’ancien dépôt comme destination de ce projet.
 
 Après une modification, reconstruisez, vérifiez puis publiez une nouvelle version de ce même Site. Le rapport `RAPPORT-LIVRAISON.md` consigne l’URL et les résultats réellement observés.
