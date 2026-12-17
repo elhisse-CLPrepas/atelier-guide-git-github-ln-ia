@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parcours pratique LN-IA pour apprendre Git, GitHub, VS Code, Codex et publier un mini-site avec GitHub Pages.">
+  <meta name="theme-color" content="#07152f">
+  <title>Débuter avec Git et GitHub Pages | LN-IA</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script src="./assets/js/checklist.js" defer></script>
+  <script src="./assets/js/quiz.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body><div class="archive-banner">Support pédagogique hérité · <a href="../">Revenir au livre vivant LN-IA</a></div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="LN-IA — Accueil du guide"><img class="brand-logo" src="./assets/images/logo-ln-ia.png" alt="" width="1774" height="887"><span>LAB-NUMÉRIQUE-IA</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" class="navigation" aria-label="Navigation principale">
+      <a href="#comprendre">Comprendre</a><a href="#commandes">Commandes</a><a href="#atelier">Atelier</a><a href="#codex">Codex</a><a href="#diagnostic">Diagnostic</a><a href="#validation">Validation</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">MODULE 06 · PARCOURS DÉBUTANT</p>
+        <h1>Débuter efficacement avec Git, GitHub, VS Code et Codex</h1>
+        <p class="lead">Partez d’un mini-site V2 local, construisez un historique fiable et obtenez une URL GitHub Pages contrôlée.</p>
+        <div class="hero-actions"><a class="button primary" href="#comprendre">Commencer la mission</a><a class="button secondary" href="./documents/fiche-preuves-imprimable.html">Ouvrir la fiche de preuves</a></div>
+        <p class="principle">L’IA assiste. L’humain décide. Git conserve. GitHub organise. Le livrable prouve.</p>
+      </div>
+      <aside class="mission-card" aria-label="Résultat de la mission">
+        <span class="status">VALIDÉ POUR UTILISATION PÉDAGOGIQUE</span>
+        <h2>Votre résultat</h2>
+        <ul><li>Un dépôt local lisible</li><li>Au moins trois commits cohérents</li><li>Un dépôt GitHub relié</li><li>Un mini-site publié et vérifié</li></ul>
+        <div class="global-progress" aria-live="polite"><span>Progression</span><strong data-global-label>0 %</strong><div class="progress-track"><span data-global-bar></span></div></div>
+      </aside>
+    </section>
+
+    <section id="comprendre" class="section">
+      <div class="section-heading"><p class="eyebrow">01 · COMPRENDRE</p><h2>Le cycle Git en cinq espaces</h2><p>Chaque commande déplace ou compare une version du projet. Commencez toujours par observer.</p></div>
+      <div class="flow" aria-label="Flux Git du dossier local vers GitHub Pages">
+        <article><span>1</span><h3>Dossier de travail</h3><code>git status</code><p>Ce que vous créez ou modifiez.</p></article><i aria-hidden="true">→</i>
+        <article><span>2</span><h3>Préparation</h3><code>git add</code><p>La version destinée au prochain commit.</p></article><i aria-hidden="true">→</i>
+        <article><span>3</span><h3>Dépôt local</h3><code>git commit</code><p>Les instantanés conservés.</p></article><i aria-hidden="true">→</i>
+        <article><span>4</span><h3>GitHub</h3><code>git push</code><p>Les commits envoyés en ligne.</p></article><i aria-hidden="true">→</i>
+        <article><span>5</span><h3>GitHub Pages</h3><code>déploiement</code><p>La version publique à vérifier.</p></article>
+      </div>
+      <div class="state-grid">
+        <article><h3>Non suivi</h3><p>Git voit le fichier sans encore le connaître.</p><code>?? fichier</code></article>
+        <article><h3>Modifié</h3><p>Le fichier diffère du dernier commit.</p><code>M fichier</code></article>
+        <article><h3>Indexé</h3><p>Cette version précise entrera dans le commit.</p><code>git diff --staged</code></article>
+        <article><h3>Validé</h3><p>La version est enregistrée dans l’historique local.</p><code>git log --oneline</code></article>
+      </div>
+    </section>
+
+    <section id="preparer" class="section surface">
+      <div class="section-heading"><p class="eyebrow">02 · PRÉPARER</p><h2>Votre environnement de travail</h2><p>La checklist reste uniquement dans ce navigateur.</p></div>
+      <div class="checklist" data-checklist="preparation">
+        <label><input type="checkbox" value="git"><span>Git est installé et <code>git --version</code> répond.</span></label>
+        <label><input type="checkbox" value="vscode"><span>VS Code est installé et le bon dossier est ouvert.</span></label>
+        <label><input type="checkbox" value="identity"><span><code>user.name</code>, <code>user.email</code> et la branche <code>main</code> sont configurés.</span></label>
+        <label><input type="checkbox" value="github"><span>Le compte GitHub est vérifié et protégé par la double authentification.</span></label>
+        <label><input type="checkbox" value="project"><span>Le mini-site V2 fonctionne localement et contient <code>index.html</code>.</span></label>
+        <label><input type="checkbox" value="secrets"><span>Aucun mot de passe, jeton, secret ou fichier <code>.env</code> ne sera publié.</span></label>
+      </div>
+      <p class="checklist-status" data-checklist-status="preparation" aria-live="polite"></p>
+    </section>
+
+    <section id="commandes" class="section">
+      <div class="section-heading"><p class="eyebrow">03 · PRATIQUER</p><h2>Les dix commandes essentielles</h2><p>Recherchez une intention, une commande ou une preuve, puis copiez l’exemple.</p></div>
+      <label class="search"><span>Rechercher une commande</span><input id="command-search" type="search" placeholder="Ex. observer, commit, remote…" autocomplete="off"></label>
+      <div id="command-list" class="card-grid" aria-live="polite"></div>
+      <p id="command-empty" class="empty" hidden>Aucune commande ne correspond à cette recherche.</p>
+    </section>
+
+    <section id="atelier" class="section surface">
+      <div class="section-heading"><p class="eyebrow">04 · PRODUIRE</p><h2>Atelier guidé en quatorze étapes</h2><p>Terminez une étape seulement lorsque sa preuve est vérifiée.</p></div>
+      <div class="step-progress"><div><span>Étapes terminées</span><strong data-step-label>0 / 14</strong></div><div class="progress-track"><span data-step-bar></span></div></div>
+      <div id="steps-list" class="steps"></div>
+      <button class="button quiet" type="button" data-reset-steps>Réinitialiser cette progression</button>
+    </section>
+
+    <section id="vscode" class="section">
+      <div class="section-heading"><p class="eyebrow">05 · CONTRÔLER</p><h2>VS Code et le terminal parlent du même dépôt</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Dans VS Code</th><th>Dans le terminal</th><th>Signification</th></tr></thead><tbody>
+        <tr><td>Changes</td><td><code>git status</code></td><td>Fichiers modifiés ou non suivis</td></tr><tr><td>Ouvrir le diff</td><td><code>git diff FICHIER</code></td><td>Comparer les versions</td></tr><tr><td>Bouton +</td><td><code>git add FICHIER</code></td><td>Indexer le fichier</td></tr><tr><td>Staged Changes</td><td><code>git diff --staged</code></td><td>Contenu du prochain commit</td></tr><tr><td>Commit</td><td><code>git commit -m "message"</code></td><td>Enregistrer une version</td></tr><tr><td>Graph</td><td><code>git log --graph --oneline --all</code></td><td>Lire l’historique</td></tr><tr><td>Sync Changes</td><td><code>git pull</code> puis <code>git push</code></td><td>Synchroniser après contrôle</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="codex" class="section surface">
+      <div class="section-heading"><p class="eyebrow">06 · ASSISTER</p><h2>Cinq prompts Codex contrôlés</h2><p>Copiez le prompt adapté, puis gardez la validation humaine au centre du travail.</p></div>
+      <div id="prompt-list" class="prompt-list"></div>
+    </section>
+
+    <section id="pages" class="section">
+      <div class="section-heading"><p class="eyebrow">07 · PUBLIER</p><h2>Rendre le projet compatible avec GitHub Pages</h2></div>
+      <div class="two-columns">
+        <article class="path-lab"><h3>Simulateur de chemin</h3><label><span>Chemin utilisé</span><input id="path-input" value="/assets/css/styles.css"></label><label><span>Nom du dépôt</span><input id="repo-input" value="mini-site-v2"></label><button class="button secondary" id="path-test" type="button">Analyser le chemin</button><div id="path-result" class="result" aria-live="polite"></div></article>
+        <article class="rules"><h3>Règles de compatibilité</h3><ul><li>Utiliser des chemins relatifs comme <code>./assets/css/styles.css</code>.</li><li>Respecter exactement les majuscules et minuscules.</li><li>Placer <code>index.html</code> dans la source publiée.</li><li>Choisir <code>main</code> et <code>/(root)</code> pour ce premier atelier.</li><li>Éviter PHP, Express, Python serveur et bases locales côté serveur.</li><li>Ajouter <code>.nojekyll</code> au projet statique.</li></ul></article>
+      </div>
+    </section>
+
+    <section id="diagnostic" class="section surface">
+      <div class="section-heading"><p class="eyebrow">08 · DIAGNOSTIQUER</p><h2>Partir du symptôme, contrôler avant de corriger</h2></div>
+      <label class="search"><span>Rechercher une erreur ou un symptôme</span><input id="error-search" type="search" placeholder="Ex. 404, origin, identité…" autocomplete="off"></label>
+      <div id="error-list" class="diagnostic-list"></div>
+      <div class="command-routine"><h3>Routine de diagnostic sans modification</h3><pre id="diagnostic-routine"><code>git status
+git branch --show-current
+git log --oneline --decorate -5
+git remote -v
+git diff
+git diff --staged</code></pre><button type="button" class="copy-button" data-copy-target="diagnostic-routine">Copier la routine</button></div>
+    </section>
+
+    <section id="validation" class="section">
+      <div class="section-heading"><p class="eyebrow">09 · PROUVER</p><h2>Quiz et preuves de validation</h2><p>Le score reste local et ne constitue pas à lui seul une validation.</p></div>
+      <form id="quiz-form" class="quiz"></form>
+      <div class="quiz-actions"><button class="button primary" type="submit" form="quiz-form">Corriger le quiz</button><button class="button quiet" type="button" data-reset-quiz>Recommencer</button></div>
+      <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+      <div class="proof-callout"><div><h3>Votre livrable doit prouver</h3><p>Le projet fonctionnel, l’historique, le dépôt GitHub, l’URL Pages et le contrôle humain.</p></div><a class="button secondary" href="./documents/fiche-preuves-imprimable.html">Compléter et imprimer la fiche</a></div>
+    </section>
+  </main>
+
+  <footer><p><strong>LAB-NUMÉRIQUE-IA · Module 06</strong></p><p>Apprendre en produisant. Produire avec méthode. Partager avec valeur. Avancer avec conscience.</p><p><a href="#accueil">Retour en haut</a></p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche de preuves | Guide Git LN-IA</title>
+  <style>
+    :root{--navy:#07152f;--gold:#d5a84b;--line:#cbd5e1;--soft:#f3f6fa}*{box-sizing:border-box}body{max-width:900px;margin:0 auto;padding:2rem;color:#14213d;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{padding-bottom:1rem;border-bottom:4px solid var(--navy)}.eyebrow{color:#9b6f13;font-weight:800;letter-spacing:.1em}h1{margin:.25rem 0;color:var(--navy);font-size:2rem}.meta{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}.field{display:grid;gap:.3rem}.field label{font-weight:700}.field input,.field select,.field textarea{width:100%;padding:.55rem;border:1px solid #8793a7;border-radius:4px;font:inherit}.field textarea{min-height:70px;resize:vertical}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{padding:.65rem;border:1px solid var(--line);text-align:left;vertical-align:middle}th{background:var(--navy);color:#fff}.validation{width:90px;text-align:center}.evidence{display:grid;gap:.8rem;margin-top:1.5rem;padding:1rem;background:var(--soft);border-left:4px solid var(--gold)}pre{overflow-wrap:anywhere;white-space:pre-wrap}.actions{display:flex;gap:.7rem;margin:1.5rem 0}.actions button,.actions a{padding:.65rem 1rem;border:1px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;cursor:pointer}.actions button{background:var(--gold)}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem}@media(max-width:650px){body{padding:1rem}.meta{grid-template-columns:1fr}.table-wrap{overflow:auto}}@media print{body{max-width:none;padding:0;font-size:10.5pt}.actions{display:none}input,select,textarea{border:0!important;border-bottom:1px solid #555!important;border-radius:0!important}header{break-after:avoid}.evidence,table{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header><p class="eyebrow">LAB-NUMÉRIQUE-IA · MODULE 06</p><h1>Fiche de preuves du candidat</h1><p>Git · GitHub · VS Code · Codex · GitHub Pages</p></header>
+  <div class="actions"><a href="../index.html#validation">Retour au guide</a><button type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button></div>
+  <section class="meta" aria-label="Identification"><div class="field"><label for="candidate">Nom du candidat</label><input id="candidate"></div><div class="field"><label for="date">Date</label><input id="date" type="date"></div></section>
+  <div class="table-wrap"><table><thead><tr><th>Preuve</th><th>Valeur à renseigner</th><th class="validation">Contrôlé</th></tr></thead><tbody>
+    <tr><td>Nom du projet</td><td><input aria-label="Nom du projet"></td><td class="validation"><input type="checkbox" aria-label="Nom du projet contrôlé"></td></tr>
+    <tr><td>Nom du dépôt</td><td><input aria-label="Nom du dépôt"></td><td class="validation"><input type="checkbox" aria-label="Nom du dépôt contrôlé"></td></tr>
+    <tr><td>URL du dépôt GitHub</td><td><input type="url" aria-label="URL du dépôt GitHub"></td><td class="validation"><input type="checkbox" aria-label="URL du dépôt contrôlée"></td></tr>
+    <tr><td>URL GitHub Pages</td><td><input type="url" aria-label="URL GitHub Pages"></td><td class="validation"><input type="checkbox" aria-label="URL Pages contrôlée"></td></tr>
+    <tr><td>Branche publiée</td><td><input value="main" aria-label="Branche publiée"></td><td class="validation"><input type="checkbox" aria-label="Branche contrôlée"></td></tr>
+    <tr><td>Dossier publié</td><td><input value="/(root)" aria-label="Dossier publié"></td><td class="validation"><input type="checkbox" aria-label="Dossier contrôlé"></td></tr>
+    <tr><td>Nombre de commits</td><td><input type="number" min="0" aria-label="Nombre de commits"></td><td class="validation"><input type="checkbox" aria-label="Nombre de commits contrôlé"></td></tr>
+    <tr><td>Dernier identifiant de commit</td><td><input aria-label="Dernier identifiant de commit"></td><td class="validation"><input type="checkbox" aria-label="Commit contrôlé"></td></tr>
+    <tr><td>Résultat de git status</td><td><input aria-label="Résultat de git status"></td><td class="validation"><input type="checkbox" aria-label="Statut contrôlé"></td></tr>
+    <tr><td>Test mobile</td><td><select aria-label="Test mobile"><option></option><option>réussi</option><option>à corriger</option></select></td><td class="validation"><input type="checkbox" aria-label="Test mobile contrôlé"></td></tr>
+    <tr><td>Test Console</td><td><select aria-label="Test Console"><option></option><option>réussi</option><option>à corriger</option></select></td><td class="validation"><input type="checkbox" aria-label="Console contrôlée"></td></tr>
+    <tr><td>Test PWA</td><td><select aria-label="Test PWA"><option>non applicable — PWA non activée en V1</option><option>réussi</option><option>à corriger</option></select></td><td class="validation"><input type="checkbox" aria-label="PWA contrôlée"></td></tr>
+    <tr><td>Décision humaine finale</td><td><select aria-label="Décision humaine finale"><option></option><option>validé</option><option>corrections demandées</option></select></td><td class="validation"><input type="checkbox" aria-label="Décision contrôlée"></td></tr>
+  </tbody></table></div>
+  <section class="evidence"><strong>Commande de preuve d’historique</strong><pre><code>git log --oneline --graph --decorate --all</code></pre><div class="field"><label for="notes">Observations du contrôle humain</label><textarea id="notes"></textarea></div></section>
+  <footer><p><strong>Statut attendu :</strong> PRÊT POUR VALIDATION HUMAINE.</p><p>L’IA assiste. L’humain décide. Git conserve. GitHub organise. Le livrable prouve.</p></footer>
+</body>
+</html>
