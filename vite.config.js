@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: './',
+  base: process.env.LN_IA_BASE || './',
   plugins: [VitePWA({
     registerType: 'prompt',
     includeAssets: ['icons/*.png'],

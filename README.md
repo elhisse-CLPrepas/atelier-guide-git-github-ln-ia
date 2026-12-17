@@ -21,6 +21,14 @@ npm.cmd run preview
 
 Le mode développement utilise le rechargement à chaud Vite. Le service worker est activé dans la version compilée : testez l’installation et le hors connexion sur la prévisualisation de production ou sur le déploiement HTTPS.
 
+## Lanceur Windows — aperçu du futur GitHub Pages
+
+Double-cliquez sur **`Visualiser-PWA-GitHub-Pages.cmd`** dans ce dossier. Le lanceur reconstruit la PWA, vérifie ses ressources et ouvre le navigateur à `http://127.0.0.1:4173/atelier-guide-git-github-ln-ia/`. Gardez la fenêtre ouverte ; `Ctrl+C` arrête le serveur.
+
+Node.js et les dépendances doivent être installés (`npm.cmd ci` si nécessaire). Le lanceur fonctionne aussi depuis un chemin contenant des espaces. Pour changer de port : `Visualiser-PWA-GitHub-Pages.cmd -Port 4174`.
+
+Il s’agit d’un aperçu local de production avec le préfixe du dépôt, sans publication distante. Le navigateur conserve ses notes et son cache pour cette adresse locale. Pour contrôler le lanceur sans ouvrir de navigateur : `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/visualiser-pages.ps1 -VerifyOnly`.
+
 ## Ajouter une production
 
 Créez un fichier `.md` dans `productions/` avec ce bloc au début :
@@ -57,6 +65,14 @@ La disponibilité de l’installation dépend du navigateur. Le bouton fournit l
 Dépôt GitHub fourni par le propriétaire : [elhisse-CLPrepas/atelier-guide-git-github-ln-ia](https://github.com/elhisse-CLPrepas/atelier-guide-git-github-ln-ia). Adresse Git : `https://github.com/elhisse-CLPrepas/atelier-guide-git-github-ln-ia.git`.
 
 Le distant `origin` de ce dossier est destiné à ce dépôt GitHub. Le dépôt de sauvegarde géré par Sites reste indépendant et est utilisé directement par les outils de publication Sites. Un push vers GitHub n’active pas automatiquement GitHub Pages ; les réglages ou le workflow correspondants doivent être configurés et vérifiés séparément.
+
+### GitHub Pages avec GitHub Actions
+
+Le workflow `.github/workflows/pages.yml` teste et compile la PWA sur les pull requests vers `main`, puis publie `dist/` lors d’un push sur `main` ou d’un lancement manuel. Dans `Settings > Pages`, la source attendue est **GitHub Actions**. La compilation utilise `LN_IA_BASE=/atelier-guide-git-github-ln-ia/`, avec contrôle du manifeste et du préfixe des ressources.
+
+Adresse attendue : `https://elhisse-clprepas.github.io/atelier-guide-git-github-ln-ia/`. Vérifiez le résultat du job de déploiement et l’accès HTTPS avant de considérer une version comme publiée. Le lanceur Windows reproduit ce préfixe en local.
+
+Les notes personnelles sont propres à l’origine du site. Pour passer du site Sites à GitHub Pages, exportez le carnet sur le premier site puis importez-le sur le second.
 
 L’identité du nouveau site est conservée dans `.openai/hosting.json`. Son répertoire statique est `dist`. La publication via Sites conserve les sources et le commit correspondant à l’archive. Ne configurez jamais l’ancien dépôt comme destination de ce projet.
 

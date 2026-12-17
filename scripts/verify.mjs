@@ -20,5 +20,13 @@ for(const item of catalogue.items)assert(sw.includes(item.path),`Précache du ch
 for(const path of ['catalogue.json','guide/index.html','guide/data/quiz.json','logo-ln-ia.png'])assert(sw.includes(path),`Précache : ${path}`);
 const html=await readFile(resolve(dist,'index.html'),'utf8');
 assert(html.includes('manifest.webmanifest'));
+if (process.env.LN_IA_BASE && process.env.LN_IA_BASE !== './') {
+  const base = process.env.LN_IA_BASE;
+  assert(base.startsWith('/') && base.endsWith('/'), 'Préfixe de publication absolu');
+  assert(html.includes(`${base}assets/`), 'Scripts et styles sous le préfixe de publication');
+  assert(html.includes(`${base}manifest.webmanifest`), 'Manifeste sous le préfixe de publication');
+  assert.equal(new URL(manifest.start_url, `https://example.org${base}`).pathname, base, 'Démarrage de la PWA dans le dépôt');
+  assert.equal(new URL(manifest.scope, `https://example.org${base}`).pathname, base, 'Périmètre de la PWA limité au dépôt');
+}
 for(const file of await readdir(resolve(dist,'assets')))assert(!file.endsWith('.map'),'Pas de sourcemap publique');
 console.log(`Vérification réussie : ${catalogue.items.length} chapitres intègres, manifeste, icônes, guide et précache hors connexion.`);

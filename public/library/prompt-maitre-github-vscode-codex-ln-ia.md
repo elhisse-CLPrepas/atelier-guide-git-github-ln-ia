@@ -73,7 +73,7 @@ Je valide quand je peux montrer le changement relu et l’exécution réussie li
 
 ### 5. Comprendre la publication et vérifier le site
 
-Dans les paramètres du nouveau dépôt (`Settings → Pages`), vérifie si une source de publication existe. Si aucune source n’est configurée, accompagne-moi pour choisir une publication adaptée au mini-site statique, par exemple `main / (root)`. Si une source existe, explique son fonctionnement avant de proposer un changement. Distingue le contrôle lancé sur la pull request de la publication qui suit la fusion.
+Dans les paramètres du nouveau dépôt (`Settings → Pages`), vérifie que la source est **GitHub Actions**, activée pour cette PWA Vite. Le workflow `.github/workflows/pages.yml` teste et compile les sources avec le préfixe `/atelier-guide-git-github-ln-ia/`, puis publie uniquement `dist/`. Conserve ce mécanisme. Les pull requests sont testées sans déploiement ; un push sur `main` ou un lancement manuel publie après réussite des contrôles.
 
 Après la relecture humaine et la réussite des contrôles, accompagne-moi pour fusionner. Retrouve le déploiement correspondant au commit fusionné. Relève l’URL Pages réellement attribuée au nouveau dépôt, ouvre ce site, vérifie le nouveau libellé et clique sur le lien de retour. Je passe la carte à « Terminé » après ce test. Le site de l’ancien guide ne constitue pas une preuve de publication de cet atelier.
 
