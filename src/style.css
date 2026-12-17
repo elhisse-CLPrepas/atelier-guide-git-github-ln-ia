@@ -24,3 +24,11 @@
 @media(max-width:760px){.nav-item{font-size:.75rem}.nav-item svg{width:16px}.brand>span{font-size:.625rem}.install{font-size:.75rem}.hero-copy .eyebrow{font-size:.625rem}.hero h1{font-size:2.1rem}.hero-meta{font-size:.75rem}.filter{font-size:.875rem}.card-art{height:145px}.card-body h3{font-size:1.35rem}.quick-strip{grid-template-columns:1fr}.quick-strip>div:nth-child(2){display:none}.hero{grid-template-columns:1.25fr .75fr}.hero-buttons{gap:12px}.hero-buttons .button{font-size:.875rem}.reader-tools .icon-button{width:30px}.topbar .breadcrumb{font-size:.75rem}.reader-toolbar>.button{font-size:.75rem}}
 @media(max-width:500px){.hero{grid-template-columns:1fr;position:relative;overflow:hidden}.hero-copy{z-index:2}.book-scene{position:absolute;right:-100px;top:75px;opacity:.09;transform:scale(1.6)}.book-sticker{display:none}.hero-copy>p:not(.eyebrow){max-width:100%}.hero-buttons{flex-direction:row;align-items:center;flex-wrap:wrap}.hero-meta{gap:8px}.hero-meta span:last-child{display:none}.cards{grid-template-columns:1fr}.nav-item{font-size:.75rem;gap:4px;padding-inline:4px}.nav-item svg{display:none}.reader-toolbar>.button{padding:8px}.hero h1{font-size:2.3rem}.install span{display:none}.topbar .breadcrumb span{padding:0 5px}.footer>span:last-child{flex-wrap:wrap}.card-body>p{font-size:1rem}.reader-paper{padding:24px 18px}}
 @media print{.sidebar,.topbar,.footer,.reader-toolbar,.reader-progress-track,.reader-toc,.reader-note,.chapter-end,#toast,.update-banner,.skip{display:none!important}.workspace{margin:0}.reader-layout{display:block;padding:0}.reader-paper{border:0;max-width:none;padding:0}.prose{font-size:12pt!important;color:#000}.prose h1{font-size:24pt}.prose pre{break-inside:avoid}.prose a{color:#000}.chapter-meta{display:none}body{background:white;color:#000}}
+/* Édition 1.1 : commandes accessibles et progression liée à la barre du lecteur. */
+.icon-button,.card-bookmark{min-width:44px;min-height:44px}
+.reader-tools .icon-button,.view-switch .icon-button{width:44px;height:44px}
+.filter,.read-button{min-height:44px}
+.button,.nav-item{min-height:44px}
+.reader-toolbar .reader-progress-track{position:absolute;top:auto;bottom:0;left:0;right:0;width:100%}
+.reader-tools{flex-wrap:wrap}
+.prose:focus:not(:focus-visible){outline:none}

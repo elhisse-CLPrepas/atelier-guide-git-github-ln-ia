@@ -56,6 +56,12 @@ Les données personnelles sont stockées dans `localStorage`, sans compte ni syn
 
 ## PWA et mises à jour
 
+### Révision 1.1
+
+Les lectures marquées comme terminées restent validées après défilement. Les anciens carnets sont conservés et leurs champs sont normalisés à la lecture. Les axes, signets et carnet possèdent des adresses restaurables. Les réponses obsolètes et actions différées du lecteur sont écartées lors d’un changement de page. La recherche fonctionne aussi sans accents.
+
+Après un déploiement, exécuter `npm.cmd run audit:live` pour vérifier les ressources HTTPS et les empreintes de tous les chapitres. Pour exiger une édition précise : `npm.cmd run audit:live -- https://elhisse-clprepas.github.io/atelier-guide-git-github-ln-ia/ 1.1.0`. Ces contrôles ne remplacent pas une inspection visuelle et un essai hors connexion sur appareil.
+
 Le manifeste utilise un affichage autonome et des icônes 192/512, dont une version maskable. Workbox précache les chapitres, le catalogue, le guide, le logo et les fichiers compilés. Le service worker attend l’action « Mettre à jour » avant d’activer une nouvelle édition. « Recharger » déclenche une recherche de mise à jour. Une première connexion réussie est nécessaire pour le hors connexion.
 
 La disponibilité de l’installation dépend du navigateur. Le bouton fournit les instructions si l’événement d’installation natif n’est pas disponible. Sur iOS : Safari, Partager, Sur l’écran d’accueil.

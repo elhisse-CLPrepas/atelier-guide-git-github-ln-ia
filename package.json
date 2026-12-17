@@ -1,6 +1,6 @@
 {
   "name": "ln-ia-livre-vivant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,9 +8,18 @@
     "build": "node scripts/catalogue.mjs && vite build && node scripts/verify.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "catalogue": "node scripts/catalogue.mjs",
-    "test": "node --test scripts/storage.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "audit:live": "node scripts/audit-live.mjs"
   },
-  "dependencies": { "dompurify": "^3.3.0", "marked": "^17.0.0" },
-  "devDependencies": { "vite": "^7.3.0", "vite-plugin-pwa": "^1.2.0" },
-  "engines": { "node": ">=22.12.0" }
+  "dependencies": {
+    "dompurify": "^3.3.0",
+    "marked": "^17.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "vite-plugin-pwa": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

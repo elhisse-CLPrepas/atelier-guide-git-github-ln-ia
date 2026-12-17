@@ -86,6 +86,7 @@ for (const name of await readdir(library)) {
   if (/^[a-z0-9-]+\.md$/.test(name) && !current.has(name)) await unlink(resolve(library,name));
 }
 for (const item of items) await writeFile(resolve(root, 'public', item.path), item.text);
-const catalogue = { version: '1.0.0', axes, items: items.map(({text,...item})=>({...item,search: text.toLowerCase()})) };
+const { version } = JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
+const catalogue = { version, axes, items: items.map(({text,...item})=>({...item,search: text.toLowerCase()})) };
 await writeFile(resolve(root, 'public/catalogue.json'), JSON.stringify(catalogue));
 console.log(`Catalogue LN-IA : ${items.length} productions, ${axes.length} axes.`);

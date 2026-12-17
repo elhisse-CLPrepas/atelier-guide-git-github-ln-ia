@@ -1,11 +1,13 @@
 import './style.css';
 import { icon } from './icons.js';
-import { state, save, download, exportNotebook, importNotebook } from './storage.js';
+import { state, save, exportNotebook, importNotebook } from './storage.js';
 import { registerSW } from 'virtual:pwa-register';
+import { selectProductions } from './library.js';
+import { viewRoutes, readRoute } from './routes.js';
 
 const $ = (s, p=document) => p.querySelector(s);
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let catalogue, currentView = 'library', currentAxis = 'all', query = '', installation, readerCleanup, activeReaderId = null;
+let catalogue, currentView = 'library', currentAxis = 'all', query = '', installation, readerCleanup, activeReaderId = null, readerRequest = 0;
 const app = $('#app');
 document.documentElement.dataset.theme = state.theme === 'dark' ? 'dark' : 'light';
 export function toast(message) { $('#toast').textContent = message; $('#toast').classList.add('visible'); clearTimeout(toast.timer); toast.timer = setTimeout(()=>$('#toast').classList.remove('visible'),4000); }
@@ -28,15 +30,18 @@ function shell() {
   <div class="workspace">
     <header class="topbar"><div class="breadcrumb">Atelier LN-IA <span>/</span> <strong id="breadcrumb">Bibliothèque</strong></div><div class="top-actions"><span class="connection" id="connection"></span><button class="icon-button" id="theme" aria-label="Changer le thème">${icon('moon')}</button><button class="button install" id="install">${icon('download')} <span>Installer l’application</span></button></div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="footer"><span>LN-IA · Prof. Abderrahman El Hisse</span><span>Atelier indépendant · Édition 1.0 <button id="reload">${icon('refresh')} Recharger</button></span></footer>
+    <footer class="footer"><span>LN-IA · Prof. Abderrahman El Hisse</span><span>Atelier indépendant · Édition ${escapeHTML(catalogue.version)} <button id="reload">${icon('refresh')} Recharger</button></span></footer>
   </div>
   <div id="update-banner" class="update-banner" hidden><span>Une nouvelle édition du livre est disponible.</span><button class="button" id="apply-update">Mettre à jour</button><button class="icon-button" id="dismiss-update" aria-label="Fermer">${icon('close')}</button></div>
   <dialog id="install-dialog"><button class="dialog-close icon-button" aria-label="Fermer">${icon('close')}</button><div class="dialog-symbol">${icon('download')}</div><h2>Votre bibliothèque, à portée de main</h2><p>Installez LN-IA pour retrouver le livre comme une application.</p><ul><li><strong>Chrome ou Edge</strong> : ouvrez le menu du navigateur, puis « Installer » ou « Applications ».</li><li><strong>iPhone ou iPad</strong> : dans Safari, utilisez Partager puis « Sur l’écran d’accueil ».</li></ul><p>Une première connexion prépare le cache hors connexion. La disponibilité de l’installation dépend du navigateur et du déploiement HTTPS.</p><button class="button primary dialog-done">Compris</button></dialog>`;
- $('[data-view="library"]').addEventListener('click',()=>navigate('library'));
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
  document.querySelectorAll('[data-axis]').forEach(b=>b.onclick=()=>{currentAxis=b.dataset.axis;query='';navigate('library');$('#catalogue')?.scrollIntoView({behavior:'smooth'});});
  $('.brand').onclick=e=>{e.preventDefault();currentAxis='all';query='';navigate('library');};
- $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;save();};
+ function themeUI(){const dark=state.theme==='dark';$('#theme').innerHTML=icon(dark?'sun':'moon');$('#theme').setAttribute('aria-label',dark?'Activer le mode clair':'Activer le mode nuit');$('#theme').setAttribute('aria-pressed',String(dark));}
+ themeUI();
+ $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;save();themeUI();};
+ $('#install-dialog h2').id='install-title';$('#install-dialog').setAttribute('aria-labelledby','install-title');
+ if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone){$('#install').disabled=true;$('#install').innerHTML=icon('check')+'<span>Application installée</span>';}
  $('#install').onclick=async()=>{if(installation){await installation.prompt();await installation.userChoice;installation=null;}else $('#install-dialog').showModal();};
  $('.dialog-close').onclick=$('.dialog-done').onclick=()=>$('#install-dialog').close();
  $('#reload').onclick=async()=>{if(!navigator.onLine){toast('Vous êtes hors connexion. Le livre reste accessible dans sa version enregistrée.');return;}try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){await reg.update();if(reg.waiting)$('#update-banner').hidden=false;else toast('Recherche terminée. Si une mise à jour est prête, elle sera proposée ici.');}else location.reload();}catch{toast('La vérification a échoué. Réessayez avec une connexion.');}};
@@ -47,8 +52,14 @@ function shell() {
 function connection(){const e=$('#connection');if(e)e.innerHTML=`<span class="signal ${navigator.onLine?'online':''}"></span>${navigator.onLine?'En ligne':'Hors connexion'}`;}
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('beforeinstallprompt', e=>{e.preventDefault();installation=e;});
-window.addEventListener('appinstalled',()=>toast('LN-IA est installé sur cet appareil.'));
-function navigate(view){location.hash='';currentView=view;activeReaderId=null;readerCleanup?.();readerCleanup=null;document.body.classList.remove('focus-mode');render();window.scrollTo(0,0);}
+window.addEventListener('appinstalled',()=>{installation=null;if($('#install')){$('#install').disabled=true;$('#install').innerHTML=icon('check')+'<span>Application installée</span>';}toast('LN-IA est installé sur cet appareil.');});
+function navigate(view){
+ const changingView = currentView !== view;
+ location.hash=viewRoutes[view];currentView=view;activeReaderId=null;readerRequest++;
+ readerCleanup?.();readerCleanup=null;document.body.classList.remove('focus-mode');
+ if(view==='bookmarks' && changingView){currentAxis='all';query='';}
+ render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
+}
 function render(){
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===currentView));
  $('#breadcrumb').textContent={library:'Bibliothèque',axes:'Les axes du livre',bookmarks:'Mes signets',notebook:'Mon carnet'}[currentView] || 'Lecture';
@@ -81,15 +92,13 @@ function renderLibrary(){
  renderCards();
 }
 function renderCards(){
- const terms=query.toLocaleLowerCase('fr').trim().split(/\s+/).filter(Boolean);
- let items=catalogue.items.filter(i=>(currentAxis==='all'||i.axis===currentAxis) && (currentView!=='bookmarks'||state.bookmarks.includes(i.id)) && terms.every(t=>(i.title+' '+i.description+' '+i.search).toLowerCase().includes(t)));
- const sort=$('#sort').value;
- if(sort==='title')items.sort((a,b)=>a.title.localeCompare(b.title,'fr'));if(sort==='date')items.sort((a,b)=>b.date.localeCompare(a.date));
+ const items=selectProductions(catalogue.items,{axis:currentAxis,query,sort:$('#sort').value,bookmarks:currentView==='bookmarks'?state.bookmarks:null});
  $('#result-count').textContent=`${items.length} production${items.length>1?'s':''}${query?' pour « '+query+' »':''}`;
  $('#cards').innerHTML=items.length?items.map(card).join(''):`<div class="empty-state">${icon('book')}<h3>${currentView==='bookmarks'?'Votre sélection commence ici.':'Aucune production trouvée.'}</h3><p>${currentView==='bookmarks'?'Ajoutez un signet depuis une carte ou le lecteur.':'Essayez un autre mot ou un autre axe.'}</p><button class="button outline" id="clear-filters">Voir toute la bibliothèque</button></div>`;
  document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>openReader(b.dataset.read));
  document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>{toggleBookmark(b.dataset.bookmark);renderCards();});
  $('#clear-filters')?.addEventListener('click',()=>{currentAxis='all';query='';navigate('library');});
+ document.querySelectorAll('[data-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===currentAxis)));
 }
 function card(item){const axis=catalogue.axes.find(a=>a.id===item.axis);const progress=state.progress[item.id]||0;const bookmarked=state.bookmarks.includes(item.id);return `<article class="production-card ${axis.color}"><div class="card-art"><span class="art-icon">${icon(item.axis==='oria'?'code':item.axis==='preuves'?'file':'book')}</span><span class="art-type">${item.provenance.startsWith('Ancien')?'LES ARCHIVES DU GUIDE':'LES PRODUCTIONS DE L’ATELIER'}</span><strong>${escapeHTML(axis.short)}</strong><span class="art-lines"></span><button class="card-bookmark ${bookmarked?'saved':''}" data-bookmark="${item.id}" aria-label="${bookmarked?'Retirer le signet':'Ajouter un signet'} : ${escapeHTML(item.title)}" aria-pressed="${bookmarked}">${icon('bookmark')}</button></div><div class="card-body"><div class="card-kicker"><span class="axis-tag ${axis.color}">${axis.short}</span><span class="reading-time">${item.minutes} min</span></div><h3><button data-read="${item.id}">${escapeHTML(item.title)}</button></h3><p>${escapeHTML(item.description)}</p><div class="card-bottom"><span>${escapeHTML(item.status)}</span><button class="read-button" data-read="${item.id}">${icon('book')} Lire</button></div>${progress>0?`<div class="reading-progress" aria-label="Lecture ${Math.round(progress*100)} %"><span style="width:${Math.round(progress*100)}%"></span></div>`:''}</div></article>`;}
 export function toggleBookmark(id){const n=state.bookmarks.indexOf(id);if(n<0)state.bookmarks.push(id);else state.bookmarks.splice(n,1);if(!save())toast('Le stockage est indisponible. Exportez votre carnet.');else toast(n<0?'Signet ajouté.':'Signet retiré.');}
@@ -102,15 +111,22 @@ function renderNotebook(){
  document.querySelectorAll('[data-note-read]').forEach(b=>b.onclick=()=>openReader(b.dataset.noteRead));
 }
 async function openReader(id){
- const item=catalogue.items.find(i=>i.id===id);if(!item){toast('Ce chapitre est introuvable.');return;}
+ const item=catalogue.items.find(i=>i.id===id);if(!item){history.replaceState(null,'',location.pathname+location.search);navigate('library');toast('Ce chapitre est introuvable. La bibliothèque reste accessible.');return;}
+ const request=++readerRequest;
  readerCleanup?.();readerCleanup=null;currentView='reader';activeReaderId=id;$('#breadcrumb').textContent='Lecture';
+ document.querySelectorAll('[data-view]').forEach(button=>button.classList.remove('active'));
  location.hash=`lire/${id}`;
  $('#main').innerHTML='<div class="loading" role="status">Ouverture du chapitre…</div>';
- try{const {mountReader}=await import('./reader.js');if(activeReaderId!==id)return;readerCleanup=await mountReader({item,catalogue,main:$('#main'),isCurrent:()=>activeReaderId===id,onClose:()=>navigate('library'),onRead:openReader,toast});}catch(error){if(activeReaderId!==id)return;$('#main').innerHTML='<div class="empty-state"><h1>Le chapitre n’a pas pu être chargé.</h1><p>Reconnectez-vous pour préparer la lecture hors connexion.</p><button class="button outline" id="retry">Réessayer</button></div>';$('#retry').onclick=()=>openReader(id);console.error(error);}
+ try{const {mountReader}=await import('./reader.js');if(request!==readerRequest)return;const cleanup=await mountReader({item,catalogue,main:$('#main'),isCurrent:()=>request===readerRequest,onClose:()=>navigate('library'),onRead:openReader,toast});if(request===readerRequest)readerCleanup=cleanup;else cleanup();}catch(error){if(request!==readerRequest)return;$('#main').innerHTML='<div class="empty-state"><h1>Le chapitre n’a pas pu être chargé.</h1><p>Reconnectez-vous pour préparer la lecture hors connexion.</p><button class="button outline" id="retry">Réessayer</button></div>';$('#retry').onclick=()=>openReader(id);console.error(error);}
 }
-window.addEventListener('hashchange',()=>{const id=location.hash.match(/^#lire\/(.+)$/)?.[1];if(id&&id!==activeReaderId)openReader(id);else if(!id&&currentView==='reader')navigate('library');});
+function followRoute(){
+ const {view,id}=readRoute(location.hash);
+ if(id){if(id!==activeReaderId)openReader(id);return;}
+ if(currentView!==view)navigate(view);
+}
+window.addEventListener('hashchange',followRoute);
 try{
  const r=await fetch('./catalogue.json');if(!r.ok)throw Error('Catalogue indisponible');catalogue=await r.json();shell();
- const id=location.hash.match(/^#lire\/(.+)$/)?.[1];if(id)openReader(id);else render();
+ const initialRoute=readRoute(location.hash);if(initialRoute.id)openReader(initialRoute.id);else {currentView=initialRoute.view;render();}
  updateApp=registerSW({immediate:true,onNeedRefresh(){ $('#update-banner').hidden=false; },onOfflineReady(){toast('La bibliothèque est prête pour la lecture hors connexion.');},onRegisterError(e){console.error(e);toast('Le mode hors connexion n’a pas pu être préparé.');}});
 }catch(error){app.innerHTML='<main class="empty-state"><h1>La bibliothèque attend sa connexion.</h1><p>Le catalogue n’a pas pu être chargé. Vérifiez votre connexion, puis rechargez la page.</p><button class="button primary" onclick="location.reload()">Recharger</button></main>';console.error(error);}
